@@ -293,6 +293,8 @@ export function useMailbox() {
       else next.delete(uid);
       return next;
     });
+    // Marcar um e-mail (pelo avatar) já entra no modo de seleção, sem passar por "Selecionar".
+    if (checked) setBulkMode(true);
   }, []);
 
   const bulkDelete = useCallback(() => {
